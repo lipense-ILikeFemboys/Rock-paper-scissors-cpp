@@ -1,0 +1,135 @@
+#include <iostream>
+#include <ctime>
+#include <thread>
+#include <chrono>
+
+using namespace std;
+// 23/04/2026, 9:32am, quinta (amanha é ouro preto)
+// finished at 10:18am. 23 Celcius now, btw.
+// but this script in a C++ 11 or > terminal compiler
+
+
+int wins = 0;
+int lostGames = 0;
+int draws = 0;
+int rounds = 0;
+int64_t nu = 9568203253846;
+
+void wait(double time){
+
+	this_thread::sleep_for(chrono::duration<double>(time));
+
+}
+
+
+bool check(char character){
+
+	if(character == 'r' || character == 'R' || character == 'p'
+	|| character == 'P' || character == 's' || character == 'S'){return true;}
+
+return false;
+
+}
+
+
+char getPlayerChoice(){
+
+	char player;
+	string input;
+
+	do{
+
+		cout << "'r' for ROCK\n";
+		cout << "'p' for PAPER\n";
+		cout << "'s' for SCISSORS\n";
+		cin >> player;
+
+	}while(!check(player));
+
+	cout << "Opponent's choice now...\n";
+	return player;
+}
+
+
+char getComputerChoice(){
+
+int random = (rand() % 3) + 1;
+char result;
+
+switch(random){
+
+	case 1:
+	result = 'r';
+	break;
+	case 2:
+	result = 'p';
+	break;
+	case 3:
+	result = 's';
+	break;
+
+}
+
+cout << "Computer is ready\n";
+
+return result;
+
+}
+
+
+void checkResult(char player, char pc){
+
+	string result; // "w" = WIN, "l" = LOST, "d" = DRAW
+
+	rounds++;
+
+	if((player == 'r' || player == 'R') && pc == 'r'){result = "d";}
+	if((player == 'p' || player == 'P') && pc == 'p'){result = "d";}
+	if((player == 's' || player == 'S') && pc == 's'){result = "d";}
+
+	if((player == 'r' || player == 'R') && pc == 's'){result = "w";}
+	if((player == 'p' || player == 'P') && pc == 'r'){result = "w";}
+	if((player == 's' || player == 'S') && pc == 'p'){result = "w";}
+
+	if((player == 'r' || player == 'R') && pc == 'p'){result = "l";}
+	if((player == 'p' || player == 'P') && pc == 's'){result = "l";}
+	if((player == 's' || player == 'S') && pc == 'r'){result = "l";}
+
+	cout << "***********************\n";
+	if(result == "w"){cout << "You win!\n";
+	wins++;
+	}else if(result == "l"){cout << "You lost\n";
+	lostGames++;
+	}else {
+		draws++;
+		cout << "A DRAAAAAAAAWWWWWWWWWWW!\n";
+	}
+	cout << "***********************\n";
+
+	cout << "Your wins: " << wins << '\n';
+	cout << "Your lost games: " << lostGames << '\n';
+	cout << "Your draws: " << draws << '\n';
+	cout << "How many games: " << rounds << '\n';
+
+}
+
+
+
+int main(){
+
+	while(true){
+
+	srand(time(NULL));
+
+	char player = getPlayerChoice();
+
+	wait(1);
+
+	char computer = getComputerChoice();
+
+	checkResult(player, computer);
+
+	}
+
+	return 0;
+}
